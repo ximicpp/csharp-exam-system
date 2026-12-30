@@ -1,43 +1,43 @@
-# 使用项目
+# Using the question projects
 
-需要 .NET SDK 11.0.100-rc.1.26425.128（.NET 11 RC1）。首次使用，在本目录的 Windows 终端运行：
+The projects require .NET SDK 11.0.100-rc.1.26425.128 (.NET 11 RC1). On first use, run the following from this directory in a Windows terminal:
 
 ```powershell
 ./setup.cmd
 ```
 
-本学习包包含考试系统展示的全部 160 题：基础 120 题与扩展 40 题。工程目录、`.csproj` 名称和程序集名称 Q01–Q160 与考试显示号一致。原题号保留在各题 README、根目录索引与 `manifest.json` 的 `original_id` 字段中；题目代码中的原有方法名与注释保持原样。
+This learning package contains all 160 questions shown by the exam system: 120 foundation questions and 40 advanced questions. The project directories, `.csproj` names, and assembly names Q01–Q160 match the numbers displayed in the exam. Original question IDs remain in each question's README, the index, and the `original_id` field in `manifest.json`. Original method names and comments in the question code are unchanged. Questions and explanations are in Chinese.
 
-脚本准备项目局部 SDK 与运行时、安装缺少的 VS Code 用户版及 C#／C# Dev Kit／ILSpy 扩展、还原 160 个项目的依赖，再编译运行独立的环境检查。显示 `PASS: environment ready` 且退出码为 0 才表示初始化成功。可以重复运行，已就绪的 SDK、编辑器与扩展会复用。脚本不运行题目、不验证答案，也不修改题目源码或题面。
+The script prepares a project-local SDK and runtime, installs the VS Code user edition and the C#, C# Dev Kit, and ILSpy extensions if missing, restores dependencies for all 160 projects, and builds and runs a separate environment check. Setup succeeds only when it exits with code 0 and prints `PASS: environment ready`. It can be rerun and reuses an existing SDK, editor, and extensions. It does not run questions, check answers, or modify question source or statements.
 
-也可直接用 PowerShell：
+Alternatively, use PowerShell directly:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
 ./setup.ps1
 ```
 
-初始化无需管理员权限：使用微软官方安装入口，把指定 SDK 与运行时准备到本目录 `.tools/dotnet11`；缺少 VS Code 时为当前用户安装。Windows 可用 `./setup.cmd -ExistingSdkRoot 已有SDK安装目录` 复用同版本 SDK；`./setup.cmd -OpenCode` 在成功后打开本文件夹。首次下载需要访问微软下载站点与 VS Code Marketplace。失败先查看报错，解决原因后再运行。
+Administrator privileges are not required. The script uses Microsoft's official installation entry point to prepare the pinned SDK and runtime under `.tools/dotnet11`; if VS Code is missing, it installs it for the current user. On Windows, use `./setup.cmd -ExistingSdkRoot <existing-sdk-directory>` to reuse an SDK of the same version, or `./setup.cmd -OpenCode` to open this folder after a successful setup. Initial downloads require access to Microsoft's download site and the VS Code Marketplace. If setup fails, inspect the error, correct its cause, and retry.
 
-Linux／macOS 的 `bash setup.sh` 仅准备局部 SDK 与运行时；VS Code 和推荐扩展需自行安装。SDK 与局部工具不会提交 SVN。项目语言为 C# 14，启用 nullable、隐式 using 与警告视为错误；额外 using 位于各题源码。
+On Linux and macOS, `bash setup.sh` prepares only the local SDK and runtime; install VS Code and recommended extensions separately. The SDK and local tools are not committed to version control. The projects use C# 14 with nullable reference types and implicit usings enabled, and warnings treated as errors. Additional usings are in each question's source.
 
-在 VS Code 的“文件 → 打开文件夹”中选择本目录 `CSharpExam`。完成 setup 后新建终端；若此前已打开该目录，可执行 `Developer: Reload Window` 让语言服务重新识别 SDK。普通文件树显示题目源码；`C# Project Details` 显示项目分组和依赖。
+In VS Code, choose **File → Open Folder** and select this directory. After setup, open a new terminal; if the folder was already open, use `Developer: Reload Window` so the language service can rediscover the SDK. The normal file tree shows the question source files; `C# Project Details` shows project groups and dependencies.
 
-题目与选项在 README，修改 Example.cs。打开某题源码后，Ctrl+Shift+B 默认构建本题 Debug；F5 调试。配置列表也有 Release。命令面板的 `Tasks: Run Task` → `Exam: run question` 可选择题目与编译配置。
+Each question's README contains the statement and options. Edit its `Example.cs`. With a question's source open, Ctrl+Shift+B builds that question in Debug by default and F5 starts debugging. Release is also available in the configuration list. To choose a question and build configuration, use `Tasks: Run Task` → `Exam: run question` in the command palette.
 
-从本目录运行：
+Run from this directory:
 
 ```sh
 dotnet run --project Q04 -c Debug
 dotnet run --project Q117 -c Release
 ```
 
-终端中的 `dotnet --version` 应为固定 SDK 版本。如果外部终端仍优先调用旧系统 dotnet，可直接使用 `.tools/dotnet11/dotnet.exe`（Windows）或 `.tools/dotnet11/dotnet`（Linux／macOS）。构建任务与 F5 已显式使用局部 SDK／运行时，其他项目的系统环境保持原样。
+`dotnet --version` in the terminal should show the pinned SDK version. If an external terminal still selects an older system `dotnet`, use `.tools/dotnet11/dotnet.exe` on Windows or `.tools/dotnet11/dotnet` on Linux/macOS directly. The build tasks and F5 explicitly use the local SDK and runtime; the system environment for other projects is unchanged.
 
-题干另有指定的环境或配置时按题干执行。11 道原题保留编译错误，直接构建会报告错误；修改后可重新构建运行。整体 `dotnet build CSharpExam.slnx` 也会报告这些错误，其余题目可单独构建。
+Follow any environment or configuration specified by an individual question. Eleven questions retain intentional compilation errors; building them reports those errors until they are modified. Building the entire solution with `dotnet build CSharpExam.slnx` also reports those errors; the other questions can be built separately.
 
-程序只打印实际观察，不比较预期答案或评分。先预测，再运行，改变一个输入后重新观察。并发和工程契约题的某一次输出不等于对所有条件的证明。
+Programs print actual observations; they do not compare expected answers or assign scores. Predict the result, run the program, and then change one input and observe again. A single output from a concurrency or engineering-contract example does not prove behavior under all conditions.
 
-例如考试第 4 题对应 `Q04/Q04.csproj`（原题号 Q124）；第 117 题对应 `Q117/Q117.csproj`（原题号 Q237，题干指定 Release）。
+For example, displayed exam question 4 corresponds to `Q04/Q04.csproj` (original question Q124); question 117 corresponds to `Q117/Q117.csproj` (original question Q237, which specifies Release).
 
-编译后可用 ILSpy 加载 `Q04/bin/Debug/net11.0/Q04.dll` 查看展开后的 C# 与 IL；修改、重建后 Reload。bin/obj 是本机构建产物，不提交 SVN。
+After building, load `Q04/bin/Debug/net11.0/Q04.dll` in ILSpy to inspect decompiled C# and IL; reload after editing and rebuilding. `bin/` and `obj/` are local build artifacts and are not committed to version control.

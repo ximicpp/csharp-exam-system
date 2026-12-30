@@ -1,12 +1,12 @@
-# 考试题目学习项目
+# Exam question projects
 
-在仓库根目录先进入 `exam-projects`。Windows 运行 `./setup.cmd`，然后运行 `./.tools/dotnet11/dotnet.exe run --project Q04`；Linux / macOS 运行 `bash setup.sh`，然后运行 `./.tools/dotnet11/dotnet run --project Q04`。Q04 输出 `-2,-1`，退出码为 0。初始化及 VS Code 调试步骤见[仓库使用说明](../README.md#每题一个-c-工程)。
+From the repository root, enter `exam-projects`. On Windows, run `./setup.cmd`, followed by `./.tools/dotnet11/dotnet.exe run --project Q04`. On Linux or macOS, run `bash setup.sh`, followed by `./.tools/dotnet11/dotnet run --project Q04`. Q04 should print `-2,-1` and exit with code 0. See the [repository guide](../README.md#one-c-project-per-question) for setup and VS Code debugging instructions.
 
-11 道题保留原始编译错误，整个解决方案构建会报告这些错误；可单独构建、运行其他题。Q117 按题设使用 `-c Release`。
+Eleven questions retain intentional compilation errors, which will be reported when building the whole solution; the other projects can be built and run individually. Q117 requires `-c Release` as specified in its question.
 
-基础 120 题与扩展 40 题，共 160 题。工程目录、工程名称 Q01–Q160 与考试系统显示号一致。
+The 120 foundation questions and 40 advanced questions total 160. Project directories and names Q01–Q160 match the exam's displayed numbering. Question titles and statements below are in Chinese.
 
-| 考试号 / 工程 | 原题号 | 分组 | 题目 |
+| Exam number / project | Original question ID | Group | Question |
 | --- | --- | --- | --- |
 | [Q01](Q01/README.md) | Q121 | 基础/01 程序结构、类型与数值 | 文件应用与项目应用 |
 | [Q02](Q02/README.md) | Q122 | 基础/01 程序结构、类型与数值 | 导入静态成员与引用程序集 |
